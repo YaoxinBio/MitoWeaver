@@ -14,7 +14,7 @@ First public source release for plant mitochondrial genome structure analysis fr
 
 ## Installation and scope
 
-Follow the [source installation instructions](README.md#install). The Python package
+Follow the [source installation instructions](docs/guide.md#build-from-source). The Python package
 alone does not install the two native executables or the profile database.
 
 Start a fresh output directory for runs made with development builds. A closed
