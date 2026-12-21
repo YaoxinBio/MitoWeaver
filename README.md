@@ -218,8 +218,13 @@ min_detectable_minor gives, per unit, the smallest minor share its spanning read
 
 Cite [MitoWeaver 1.0.0](CITATION.cff) and the tools used in your analysis. Retain
 `mitoweaver.json` to identify program versions, inputs and settings. MitoWeaver
-uses the [MIT License](LICENSE). Bundled [Oatk](third_party/oatk/NOTICE.md) and
-[OatkDB](third_party/oatkdb/NOTICE.md) retain their own notices and licenses.
+uses the [MIT License](LICENSE).
+
+Third-party components in `third_party/` retain their own licenses.
+See the [Oatk fork notice](third_party/oatk/NOTICE.md) and
+[MIT license](third_party/oatk/src/LICENSE) for Chenxi Zhou's Oatk, and the
+[OatkDB notice](third_party/oatkdb/NOTICE.md) and
+[MIT license](third_party/oatkdb/LICENSE) for the bundled profiles.
 Please also cite Oatk (Zhou et al.).
 
 ## Contributing
