@@ -1,6 +1,8 @@
+<img align="right" src="docs/mitoweaver.png" width="112" alt="MitoWeaver logo">
+
 # MitoWeaver
 
-**Version 1.0.0** · [Release notes](CHANGELOG.md) · [Output columns](mitoweaver/COLUMNS.md) · [MIT license](LICENSE)
+[**Download 1.0.0**](https://github.com/YaoxinBio/MitoWeaver/releases/tag/v1.0.0) · [Run one sample](#run-one-sample) · [Changelog](CHANGELOG.md) · [Output columns](mitoweaver/COLUMNS.md) · [MIT license](LICENSE)
 
 MitoWeaver reconstructs a plant mitochondrial graph from PacBio HiFi reads. It uses the
 same sample's nuclear assembly to identify nuclear insertions of mitochondrial DNA
@@ -12,6 +14,34 @@ junctions, so a circuit alone cannot establish a complete physical molecule.
 
 ## Install
 
+### Prebuilt Conda packages
+
+For **Linux x86-64** and **macOS on Apple silicon**, download the
+[1.0.0 Conda bundle](https://github.com/YaoxinBio/MitoWeaver/releases/download/v1.0.0/MitoWeaver-1.0.0-conda.zip).
+It includes the Python 3.11 package, the graph builder (`mw-build`), the project's
+Oatk fork (`mw-oatk`) and indexed angiosperm OatkDB profiles. You do not need a
+compiler or a separate Oatk installation. Conda needs internet access to fetch
+runtime dependencies including minimap2, samtools, HMMER, hifiasm and BLAST+.
+
+Run these commands in the directory containing the download. Keep the extracted
+subdirectories together so Conda can select the package for your platform.
+
+```bash
+unzip MitoWeaver-1.0.0-conda.zip
+cd MitoWeaver-conda-1.0.0
+conda create -n mitoweaver-1.0.0 --override-channels --strict-channel-priority \
+  -c "file://$PWD" -c conda-forge -c bioconda python=3.11 mitoweaver=1.0.0
+conda activate mitoweaver-1.0.0
+bash check-install.sh
+```
+
+The check runs without sequencing data. Look for
+`MitoWeaver 1.0.0 installation checks passed`. Then switch to the directory
+containing your reads and [run one sample](#run-one-sample).
+
+### Build from source
+
+Download and extract the [source archive](https://github.com/YaoxinBio/MitoWeaver/releases/download/v1.0.0/MitoWeaver-1.0.0.tar.gz).
 Use a dedicated Conda environment on macOS or Linux. Install a C compiler and a C++17
 compiler first. On macOS the Xcode Command Line Tools provide both. On Linux use a
 recent GCC toolchain. The source installer builds the native tools, checks the bundled
@@ -38,6 +68,7 @@ Run `python -m pytest -q` in the source directory for the complete test suite.
 
 ## Run one sample
 
+Replace `reads.fq.gz` with your PacBio HiFi reads and `S1` with your sample name.
 Use FASTA or FASTQ reads, optionally gzip-compressed. Use trusted inputs in paths
 without spaces or shell metacharacters. The examples use eight threads. Large
 nuclear assemblies can require substantial memory and storage.
@@ -54,7 +85,16 @@ can carry different NUMTs and change read assignments. The default hifiasm optio
 is `-l0` for inbred lines. For a heterozygous sample, consider
 `mw assemble --hifiasm-opts=-l3` with the same input and output options.
 
-Read `S1/README.md` and the `check` column in `samples.tsv` before interpreting results.
+### Read the results
+
+1. Read `S1/README.md` and the `check` column in `samples.tsv`. If you see
+   `PROVISIONAL`, check the [graph quality alerts](#graph-qc) before drawing conclusions.
+2. Open `S1/mt_graph.gfa` and check junctions against `S1/pairings.tsv` for read support.
+3. Use `S1/circuits.tsv` to explore possible closed walks. See the
+   [output guide](#output-per-sample) for the evidence behind each result.
+
+### Resume a run
+
 Use `mw -h` to see all options. Repeat the same command to resume an interrupted run.
 For pre-recruited `--reads`, plain and gzip-compressed FASTA are supported.
 Allow temporary disk space for an uncompressed copy during the evidence build.
