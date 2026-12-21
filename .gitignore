@@ -1,0 +1,10 @@
+native/mw-build
+third_party/oatk/build/
+third_party/oatk/src/*.o
+third_party/oatkdb/build/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+dist/
+.DS_Store

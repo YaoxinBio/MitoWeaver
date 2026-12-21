@@ -1,0 +1,76 @@
+{% set version = load_file_regex(load_file="mitoweaver/__init__.py", regex_pattern="VERSION = '([^']+)'", from_recipe_dir=False).group(1) %}
+
+package:
+  name: mitoweaver
+  version: {{ version }}
+
+source:
+  path: ..            # local build; a release would use a url and its sha256
+
+build:
+  number: 0
+  skip: true  # [win or py<39]
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - make
+  host:
+    - python
+    - pip
+    - setuptools >=77
+    - wheel
+    - zlib
+    - hmmer >=3.3         # hmmpress for the vendored OatkDB profiles
+  run:
+    - python >=3.9
+    - numpy
+    - scipy >=1.9
+    - zlib
+    - minimap2 ==2.31
+    - samtools >=1.16     # samtools consensus
+    - hmmer >=3.3         # nhmmscan, used by Oatk
+    - hifiasm             # when no nuclear assembly is given
+    - blast >=2.12        # mw compare and mw chimeric
+
+test:
+  imports:
+    - mitoweaver
+  source_files:
+    - tests
+    - native/mw_build.cpp
+    - native/parallel_work.hpp
+    - third_party/oatk/REVISION
+    - third_party/oatk/src
+    - third_party/oatkdb/angiosperm_mito.fam.gz
+  requires:
+    - pytest
+    - zlib
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+  commands:
+    - mw --version
+    - mw -h
+    - mw compare -h
+    - mw samples -h
+    - mw-build --version
+    - mw-oatk --version
+    - test -f $PREFIX/share/mitoweaver/oatkdb/angiosperm_mito.fam.h3m
+    - test -f $PREFIX/share/mitoweaver/oatkdb/angiosperm_pltd.fam.h3m
+    - MW_BUILD_TEST_BINARY="$PREFIX/bin/mw-build" pytest -q -p no:cacheprovider tests
+
+about:
+  summary: The mitochondrial genome structure of a plant sample from its HiFi reads, reference-free
+  description: |
+    MitoWeaver builds a lossless graph of a plant sample's mitochondrial genome from its own HiFi reads (Oatk contigs as
+    bait, reads classified against the sample's own nuclear assembly, which hifiasm can make), measures how the
+    copies of every repeat pair up, and lists the closed walks the read pairings allow. Bundles a pinned fork of
+    Oatk (MIT, C. Zhou) and the OatkDB angiosperm profiles (MIT).
+  license: MIT
+  license_file:
+    - LICENSE
+    - third_party/oatk/NOTICE.md
+    - third_party/oatk/src/LICENSE
+    - third_party/oatkdb/NOTICE.md
+    - third_party/oatkdb/LICENSE

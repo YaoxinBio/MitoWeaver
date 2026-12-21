@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mitoweaver"
+dynamic = ["version"]
+description = "The mitochondrial genome structure of a plant sample from its HiFi reads, reference-free"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy>=1.9"]
+license = "MIT"
+license-files = ["LICENSE", "third_party/oatk/src/LICENSE", "third_party/oatkdb/LICENSE", "third_party/*/NOTICE.md"]
+
+[project.urls]
+Repository = "https://github.com/YaoxinBio/MitoWeaver"
+Issues = "https://github.com/YaoxinBio/MitoWeaver/issues"
+
+[project.scripts]
+mw = "mitoweaver.cli:main"
+
+[tool.setuptools]
+packages = ["mitoweaver"]
+
+[tool.setuptools.package-data]
+mitoweaver = ["COLUMNS.md"]
+
+[tool.setuptools.dynamic]
+version = {attr = "mitoweaver.VERSION"}

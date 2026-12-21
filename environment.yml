@@ -1,0 +1,20 @@
+name: mitoweaver
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools>=77
+  - wheel
+  - numpy
+  - scipy>=1.9
+  - pytest
+  - make
+  - zlib
+  - minimap2=2.31
+  - samtools>=1.16
+  - hmmer>=3.3
+  - hifiasm
+  - blast>=2.12

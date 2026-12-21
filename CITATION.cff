@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the version of MitoWeaver used in your analysis."
+type: software
+title: MitoWeaver
+version: "1.0.0"
+authors:
+  - family-names: Zhang
+    given-names: Yaoxin
+repository-code: "https://github.com/YaoxinBio/MitoWeaver"
+license: MIT
+references:
+  - type: software
+    title: Oatk
+    authors:
+      - name: c-zhou
+    repository-code: "https://github.com/c-zhou/oatk"
+    license: MIT
+  - type: database
+    title: OatkDB
+    authors:
+      - name: c-zhou
+    version: "v20230210"
+    repository-code: "https://github.com/c-zhou/OatkDB"
+    license: MIT
