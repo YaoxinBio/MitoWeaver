@@ -21,18 +21,18 @@
 **[Download the 1.0.0 Conda bundle](https://github.com/YaoxinBio/MitoWeaver/releases/download/v1.0.0/MitoWeaver-1.0.0-conda.zip)** for Linux x86-64 or macOS on Apple silicon.
 It includes `mw-build`, `mw-oatk` and indexed angiosperm profiles. No compiler or separate Oatk installation is needed.
 
-With Conda and internet access, run these commands in your download directory.
+Extract the ZIP and open a terminal in `MitoWeaver-conda-1.0.0/`. You’ll need Conda and internet access to install the remaining dependencies.
 
 ```bash
-unzip MitoWeaver-1.0.0-conda.zip
-cd MitoWeaver-conda-1.0.0
-conda create -n mitoweaver-1.0.0 \
+conda create -n mw-1.0.0 \
   --override-channels \
   --strict-channel-priority \
   -c "file://$PWD" \
-  -c conda-forge -c bioconda \
-  python=3.11 mitoweaver=1.0.0
-conda activate mitoweaver-1.0.0
+  -c conda-forge \
+  -c bioconda \
+  python=3.11 \
+  mitoweaver=1.0.0
+conda activate mw-1.0.0
 bash check-install.sh
 ```
 
@@ -46,13 +46,14 @@ Switch to the directory containing your reads. Replace `reads.fq.gz` with your H
 file and `S1` with your sample name. Use paths without spaces or shell metacharacters.
 
 ```bash
-# Assemble the nuclear genome
+# Nuclear assembly
 mw assemble -i reads.fq.gz \
   -o S1_asm -s S1 -t 8
 
-# Build the mitochondrial graph
+# Mitochondrial graph
 mw -i reads.fq.gz \
-  -g S1_asm/S1.asm.fa -o S1 -t 8
+  -g S1_asm/S1.asm.fa \
+  -o S1 -t 8
 mw samples S1 > samples.tsv
 ```
 
@@ -64,12 +65,12 @@ pass your FASTA to `-g`. For heterozygous samples, see [assembly settings](docs/
 Start with `S1/README.md` and the `check` column in `samples.tsv`. If the run is
 marked `PROVISIONAL`, review the [quality alerts](docs/guide.md#graph-qc) first.
 
-| Question | Files in `S1/` |
+| Result | Files in `S1/` |
 | --- | --- |
-| How do the sequences connect? | `mt_graph.gfa` |
-| Which repeat pairings do reads support? | `pairings.tsv` and `states.tsv` |
-| Which closed walks fit the evidence? | `circuits.tsv` |
-| Which sequences appear in the nuclear assembly? | `numt_catalogue.tsv` |
+| Graph | `mt_graph.gfa` |
+| Repeat pairings | `pairings.tsv`<br>`states.tsv` |
+| Candidate circuits | `circuits.tsv` |
+| Nuclear insertions | `numt_catalogue.tsv` |
 
 > [!NOTE]
 > Several closed walks can explain the same junctions. A candidate circuit alone
