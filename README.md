@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/mitoweaver-banner.png" width="100%" alt="MitoWeaver">
+  <img src="docs/mitoweaver-banner.svg" width="100%" alt="MitoWeaver">
 </p>
 
 <p align="center">

@@ -1,4 +1,4 @@
-<img src="mitoweaver.png" width="56" align="right" alt="">
+<img src="mitoweaver.svg" width="56" align="right" alt="">
 
 # MitoWeaver user guide
 
